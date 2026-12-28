@@ -10,10 +10,12 @@ import { ErrorLine } from "./WedgieButton";
 
 /**
  * The window Buy opens (lib/buy.ts): the passkey at once, then Coinbase, with the coin and dollars picked in the wallet
- * behind it. The button shows again only when the passkey was cancelled or something failed. `?done=1` is Coinbase's way
- * back after a purchase: the window closes itself.
+ * behind it. The button shows again only when the passkey was cancelled or something failed. `/buy/done` (`done`) is
+ * Coinbase's way back after a purchase: the window closes itself. It has no `?` in it on purpose: for a buyer signed in
+ * to Coinbase, Coinbase's own sign-in detour decodes the return address, and a `?` there cut `sessionToken` off the
+ * link ("requires a sessionToken", seen 12-28). The older `/buy?done=1` still closes too.
  */
-export function BuyWindow() {
+export function BuyWindow({ done = false }: { done?: boolean }) {
   const [pick, setPick] = useState<{ account: SafeAccount; asset: BuyCoin; dollars: number } | null>(null);
   const [home, setHome] = useState(false); // nothing to do here: the way to the wallet
   const [busy, setBusy] = useState<React.ReactNode>(null);
@@ -37,7 +39,7 @@ export function BuyWindow() {
     started.current = true;
     const q = new URLSearchParams(window.location.search);
     const account = loadAccount();
-    if (q.has("done") || !account) {
+    if (done || q.has("done") || !account) {
       window.close();
       return setHome(true); // it wasn't ours to close
     }

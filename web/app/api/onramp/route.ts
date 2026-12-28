@@ -45,8 +45,9 @@ export async function POST(req: NextRequest) {
         paymentAmount: String(dollars),
         paymentCurrency: "USD",
         clientIp,
-        // when it's done the window closes itself (/buy?done=1). Coinbase takes only sites on its list for our key
-        ...(req.headers.get("host") === "instantwallet.io" && { redirectUrl: "https://instantwallet.io/buy?done=1" }),
+        // when it's done the window closes itself (/buy/done). No `?` in this address: Coinbase's sign-in detour decodes
+        // it, and a `?` cut sessionToken off the link (12-28). Coinbase takes only sites on its list for our key
+        ...(req.headers.get("host") === "instantwallet.io" && { redirectUrl: "https://instantwallet.io/buy/done" }),
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(10_000),
