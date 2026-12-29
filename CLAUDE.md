@@ -20,3 +20,33 @@ bro": very smooth, no added waits or node calls. A setting that trades one for t
 Any picture or blurb of Instant Wallet (store screenshots, share cards, a README top) leads with the wallet itself and
 these points: fast (a wallet in seconds), clean, no seed phrase, social recovery, backed by Safe. The model is the share
 card, `web/public/og4.png`. Never lead with another site's page.
+
+## Security (2027 mode)
+
+**Read `2027.md` first.** It says how the Dec 27, 2026 attack happened and the rules every project keeps.
+This repo moved from the bot account to `austintgriffith/instant-wallet` on Dec 28. Commit locally; ask Austin
+before pushing.
+
+Rules this project cannot meet yet (each needs Austin's go to stay as it is):
+
+- **Rule 1, deploy on push.** Vercel builds production from every push to `main`. A push is a deploy.
+- **Rule 3, local only.** instantwallet.io is a public site by design.
+- **Rule 6, secrets.** The live site's keys are Vercel settings, not Keychain. Never copy them into this folder;
+  no `.env.local` with real keys here.
+- **Rule 8, wallet keys.** The relay's key has to be on the server. Keep it small: gas money only.
+
+**The relay key `0x4cFa…8A2f` is stolen (Dec 27) and its wallet is empty. Never send it money.** It has no power
+over any wallet. The relay stays down until a new key is made off this machine, `RELAY` in
+`web/lib/safe/describe.ts` is changed to its address, and the wedgie's name book is updated to match.
+
+Secrets the server reads: `RELAYER_PRIVATE_KEY`, `DROP_RELAYER_PRIVATE_KEY`, `DROP_SECRET`, `NAME_SIGNER_KEY`,
+`RELAY_KV_URL`, `RELAY_KV_TOKEN`, `CDP_API_KEY_ID`, `CDP_API_KEY_SECRET`, `ALCHEMY_API_KEY`, `SAFE_API_KEY`,
+`ZERION_API_KEY`, `LIFI_API_KEY`, `ALERT_MAIL_USER`, `ALERT_MAIL_PASS`, `TELEGRAM_BOT_TOKEN`,
+`TELEGRAM_WEBHOOK_SECRET`, `VAPID_PRIVATE_KEY`.
+
+Hosts the server talks to (a new one needs Austin's go): Alchemy (`*.g.alchemy.com`), Upstash (the store),
+`api.safe.global`, `api.cdp.coinbase.com`, `api.coinbase.com`, `li.quest`, `api.cow.fi`, `api.dexscreener.com`,
+`coins.llama.fi`, `api.zerion.io`, `whois.revoke.cash`, `sourcify.dev`, `raw.githubusercontent.com`,
+`wedgie.dev`, `api.telegram.org`, `smtp.gmail.com`, browser push services, and avatar addresses users supply.
+
+Install with scripts off: `npm ci --ignore-scripts` in `web/`, on a machine with nothing worth taking.
