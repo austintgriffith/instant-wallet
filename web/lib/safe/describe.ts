@@ -44,7 +44,7 @@ export function callsOf(tx: Pick<SafeTx, "to" | "value" | "data" | "operation">)
 
 /** A line that starts with this is a warning: the page shows it red (the wedgie's red). */
 export const WARN = "⚠️ ";
-export const RELAY = "0x4cfab32186e65e2a39ec0e882e11380cbf2f8a2f"; // the relayer the fee rule names (wedgie-safe safe_book RELAY)
+export const RELAY = "0xe6a6f78d3c4e0cc86bd638d6dc6b8d77b37c747f"; // the relayer the fee rule names (wedgie-safe safe_book RELAY)
 const PERMIT2 = "0x000000000022d473030f116ddee9f6b43ac78ba3";
 export const UNISWAP = UNIVERSAL_ROUTERS;
 const MAX = 2n ** 160n - 1n; // Permit2's "any amount" is uint160; an ERC-20's is uint256 (anything this big counts)

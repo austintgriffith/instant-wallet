@@ -42,7 +42,7 @@ read on chain 12-25).
 
 ## Relay gas
 
-The relay (`0x4cFaB32186e65E2A39EC0e882e11380cbf2f8A2f`) pays gas on every network, so it needs a little of each
+The relay (`0xe6a6F78D3C4E0cC86bd638D6Dc6b8D77b37c747F`) pays gas on every network, so it needs a little of each
 native coin. It gets paid back in each send's fee.
 
 Top it up with `web/tools/fund-relay.mts`:

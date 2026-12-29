@@ -50,7 +50,7 @@ still sign.
   only) and 1.4.1 (every other batch: the wedgie's Safe app decodes it), Multicall3. Addresses: `web/lib/safe/config.ts`.
 - App: `web/lib/safe/` (core = addresses, batches, hashes, signatures; send = paths; state = per-chain reads),
   `web/components/safe/`, `web/app/`.
-- Relay: `web/app/api/safe/relay/route.ts`, key `RELAYER_PRIVATE_KEY` (the facilitator 0x4cFa…8A2f). It only relays
+- Relay: `web/app/api/safe/relay/route.ts`, key `RELAYER_PRIVATE_KEY` (0xe6a6…747F; the first relay, 0x4cFa…8A2f, had its key stolen on 12-27 and is never used again). It only relays
   Instant Wallet shapes (ERC-20 transfers; ETH to accounts, 7702 accounts and real Safes; the wallet's own owner/module
   changes, Roles, Candide, createSigner, deployModule of Roles; and in an owner-signed batch, a site's arbitrary
   calls, never into the wallet itself, whose reverts count like a swap's), Roles calls only with shouldRevert, one submission per
@@ -76,4 +76,4 @@ The other tools in `web/tools` say what they check, and how to set them up, in t
 
 - A wait on big moves (any-two cancel, travel lock, one-key protect). Today the owners' signatures are instant.
 - 6-month death switch + EAS heir; group wallets UI; AI / skill.md; per-token budgets other than USDC/ETH.
-- Relayer balances are small (Base ~0.005 ETH, Ethereum ~0.0015 ETH): top up 0x4cFaB32186e65E2A39EC0e882e11380cbf2f8A2f.
+- Relayer balances are small (Base ~0.005 ETH, Ethereum ~0.0015 ETH): top up 0xe6a6F78D3C4E0cC86bd638D6Dc6b8D77b37c747F.

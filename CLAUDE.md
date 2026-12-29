@@ -35,9 +35,10 @@ Rules this project cannot meet yet (each needs Austin's go to stay as it is):
   no `.env.local` with real keys here.
 - **Rule 8, wallet keys.** The relay's key has to be on the server. Keep it small: gas money only.
 
-**The relay key `0x4cFa…8A2f` is stolen (Dec 27) and its wallet is empty. Never send it money.** It has no power
-over any wallet. The relay stays down until a new key is made off this machine, `RELAY` in
-`web/lib/safe/describe.ts` is changed to its address, and the wedgie's name book is updated to match.
+**The first relay key `0x4cFa…8A2f` was stolen on Dec 27. Never send it money and never name it as the relay.**
+It has no power over any wallet. The relay is now `0xe6a6…747F` (`RELAY` in `web/lib/safe/describe.ts`). Its key
+is in Vercel and in `web/.env.local` here (gitignored), on Austin's say (12-29): it holds about $100 of gas at
+most, and if it is ever emptied that tells us this machine leaked. The wedgie's name book still needs the new address.
 
 Secrets the server reads: `RELAYER_PRIVATE_KEY`, `DROP_RELAYER_PRIVATE_KEY`, `DROP_SECRET`, `NAME_SIGNER_KEY`,
 `RELAY_KV_URL`, `RELAY_KV_TOKEN`, `CDP_API_KEY_ID`, `CDP_API_KEY_SECRET`, `ALCHEMY_API_KEY`, `SAFE_API_KEY`,
