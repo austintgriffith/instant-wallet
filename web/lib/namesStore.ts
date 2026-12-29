@@ -3,6 +3,7 @@ import { type Address, getAddress, isAddress } from "viem";
 import { kv } from "./kv";
 import { withLock } from "./safe/relayGuard";
 import { MAX_NAMES, labelProblem, labelShape } from "./names";
+import { RELAY } from "./safe/describe";
 
 /**
  * Who holds which inst.eth name (lib/names.ts), in the store the relay uses.
@@ -27,6 +28,7 @@ function read<T>(v: unknown): T | null {
 /** The wallet a name pays, or null: nobody has it. */
 export async function nameOwner(label: string): Promise<Address | null> {
   if (!label || labelShape(label)) return null; // not the held-back lists: a name taken before a list grew still pays its wallet
+  if (label === "relay") return getAddress(RELAY); // relay.inst.eth is the relay itself (Austin 12-29); the name is held back, so no wallet can have it
   const h = read<Held>(await kv(["GET", N(label)]));
   return h && isAddress(h.a) ? getAddress(h.a) : null;
 }
