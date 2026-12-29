@@ -84,7 +84,7 @@ Wanted:
    `Or( Matches(to == R, amount ≤ KEY_FEE_USDC), Matches(to any, amount ≤ KEY_USDC) )` →
    "USDC: fees to <R's name> from the fee cap; anyone else from the daily limit". The original tree from
    `budgetCalls` (`Matches(to any, amount ≤ KEY_USDC)`) → "USDC: anyone, from the daily limit". Any other tree: red.
-3. **The relay's name.** 0x4cFaB32186e65E2A39EC0e882e11380cbf2f8A2f = "the Instant relay", built into the wedgie
+3. **The relay's name.** 0xe6a6F78D3C4E0cC86bd638D6Dc6b8D77b37c747F (was 0x4cFaB32186e65E2A39EC0e882e11380cbf2f8A2f until its key was stolen, 12-27; the wedgie's book still has the old one) = "the Instant relay", built into the wedgie
    (never from the host). Used in 2 and in fee transfers: "fee 0.02 USDC to the Instant relay".
 4. **This Safe's Roles.** Only call it "budget" when the target is this Safe's own Roles: the zodiac
    ModuleProxyFactory CREATE2 address (`rolesAddress()` in core.ts). Another address: red.

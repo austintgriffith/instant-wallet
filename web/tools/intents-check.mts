@@ -64,7 +64,7 @@ l = said([erc("approve", attacker, 0n)]);
 ok(l.length === 1 && /^Stop /.test(l[0].text), "a lone revoke reads as before", l);
 
 // the relay's fee is never a line
-l = said([send, erc("transfer", "0x4cfab32186e65e2a39ec0e882e11380cbf2f8a2f", 1000n)]);
+l = said([send, erc("transfer", "0xe6a6f78d3c4e0cc86bd638d6dc6b8d77b37c747f", 1000n)]);
 ok(l.length === 1, "the relay's fee is not a line", l);
 
 // the full list (not brief) keeps every step
