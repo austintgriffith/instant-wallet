@@ -39,7 +39,7 @@ function save() {
     }
   }, 500);
 }
-const READS = new Set(["GET", "MGET", "SMEMBERS", "LRANGE"]);
+const READS = new Set(["GET", "MGET", "HMGET", "SMEMBERS", "LRANGE"]);
 
 function memory(cmd: string[]): any {
   const [op, k, ...rest] = cmd;
@@ -66,6 +66,14 @@ function memory(cmd: string[]): any {
       for (let i = 0; i < kvs.length; i += 2) mem.set(kvs[i], { v: kvs[i + 1], until: Infinity });
       return 1;
     }
+    case "HSET": {
+      const h = { ...(v ?? {}) };
+      for (let i = 0; i + 1 < rest.length; i += 2) h[rest[i]] = rest[i + 1];
+      put(h);
+      return rest.length / 2;
+    }
+    case "HMGET":
+      return rest.map(f => (v ?? {})[f] ?? null);
     case "DEL":
       return mem.delete(k) ? 1 : 0;
     case "INCR":

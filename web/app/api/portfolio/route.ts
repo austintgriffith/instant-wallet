@@ -9,6 +9,7 @@ import { alchemyNetwork, rpc, mustRpc } from "@/lib/rpcServer";
 import type { Asset, Portfolio } from "@/lib/types";
 import { POPULAR } from "@/lib/safe/swap";
 import { poolUsd } from "@/lib/pool";
+import { kv } from "@/lib/kv";
 
 /** The well-known tokens per chain (Swap's list), lowercase: read first, so spam can't push them out. */
 const known = (chainId: number) => new Set((POPULAR[chainId] ?? []).map(t => t.address.toLowerCase()));
@@ -86,6 +87,42 @@ async function indexerAssets(wallet: Address): Promise<Asset[]> {
 type Meta = { decimals: number | null; logo: string | null; name: string | null; symbol: string | null };
 const metaCache = new Capped<string, Meta>(20_000);
 
+// A coin's name, symbol, decimals and logo don't change, and a wallet full of spam holds thousands of coins. Kept in
+// this server's memory alone, every new server (Vercel starts many) asked Alchemy for all of them again: 700,000
+// alchemy_getTokenMetadata calls on 01-01. So they are kept in the store too, one hash per network (iws:meta:<chainId>,
+// field = the coin's address): what this server doesn't know is asked of the store in one request, only the rest of
+// Alchemy, and what Alchemy answers is written in one more. A server that knows them all never asks the store.
+// A full answer is kept 30 days (a logo can come later); one with no symbol or decimals (spam, or a coin Alchemy
+// hasn't read yet) 1 day, so a real coin isn't hidden for good.
+const META_FULL_MS = 30 * 86_400_000;
+const META_BARE_MS = 86_400_000;
+const metaKey = (chainId: number) => `iws:meta:${chainId}`;
+const metaFull = (m: Meta) => !!m.symbol && m.decimals !== null;
+
+/** Fills metaCache from the store for the coins this server hasn't seen. The store down: nothing filled, Alchemy is asked. */
+async function metaFromStore(chainId: number, tokens: Address[]) {
+  const miss = tokens.filter(t => !metaCache.has(`${chainId}:${t}`));
+  for (let i = 0; i < miss.length; i += 500) {
+    const part = miss.slice(i, i + 500);
+    const got: (string | null)[] | null = await kv(["HMGET", metaKey(chainId), ...part]).catch(() => null);
+    if (!Array.isArray(got)) return;
+    got.forEach((raw, j) => {
+      if (!raw) return;
+      try {
+        const e = JSON.parse(raw) as { at: number; m: Meta };
+        if (Date.now() - e.at < (metaFull(e.m) ? META_FULL_MS : META_BARE_MS)) metaCache.set(`${chainId}:${part[j]}`, e.m);
+      } catch {}
+    });
+  }
+}
+
+/** What Alchemy just answered, into the store: one request for each 500 coins. Never throws. */
+async function metaToStore(chainId: number, fresh: [Address, Meta][]) {
+  const at = Date.now();
+  for (let i = 0; i < fresh.length; i += 500)
+    await kv(["HSET", metaKey(chainId), ...fresh.slice(i, i + 500).flatMap(([t, m]) => [t, JSON.stringify({ at, m })])]).catch(() => null);
+}
+
 function row(chainId: number, asset: Address, symbol: string, name: string, decimals: number, balance: bigint, logo?: string): Asset {
   return {
     chainId,
@@ -121,14 +158,20 @@ async function chainAssets(chainId: number, wallet: Address, scan = false): Prom
   }
   const held = await heldTokens(chainId, wallet, scan);
   // 25 at a time: a thousand at once gets rate-limited. A failed read isn't cached (it would hide a real coin for good).
+  await metaFromStore(chainId, held.map(t => t.address));
+  const fresh: [Address, Meta][] = [];
   const metas = await pool(held, 25, async t => {
     const k = `${chainId}:${t.address}`;
     const hit = metaCache.get(k);
     if (hit) return hit;
     const m = await rpc<Meta>(chainId, "alchemy_getTokenMetadata", [t.address]).catch(() => null);
-    if (m) metaCache.set(k, m);
+    if (m) {
+      metaCache.set(k, m);
+      fresh.push([t.address, { decimals: m.decimals ?? null, logo: m.logo ?? null, name: m.name ?? null, symbol: m.symbol ?? null }]);
+    }
     return m ?? { decimals: null, logo: null, name: null, symbol: null };
   });
+  if (fresh.length) await metaToStore(chainId, fresh);
   const dex = await dexscreener(chainId, held.filter((_, i) => !metas[i].logo).map(t => t.address));
   held.forEach((t, i) => {
     const m = metas[i];

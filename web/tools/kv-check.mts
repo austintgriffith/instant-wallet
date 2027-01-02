@@ -17,5 +17,8 @@ await kv(["SADD", k + "s", "b"]);
 await kv(["SREM", k + "s", "a"]);
 ok(JSON.stringify(await kv(["SMEMBERS", k + "s"])) === '["b"]', "SADD, SREM, SMEMBERS");
 ok(await kv(["EVAL", "return 1", 0]).then(() => false, () => true), "a script throws, so the caller's plain way runs");
+await kv(["HSET", k + "h", "a", "1", "b", "2"]);
+await kv(["HSET", k + "h", "b", "3"]);
+ok(JSON.stringify(await kv(["HMGET", k + "h", "a", "b", "c"])) === '["1","3",null]', "HSET, HMGET: many fields in one, a missing one is null");
 ok((await kv(["DEL", k])) === 1 && (await kv(["GET", k])) === null, "DEL");
 process.exit(bad ? 1 : 0);
