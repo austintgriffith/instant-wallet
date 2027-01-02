@@ -32,7 +32,7 @@ Port from wedgie-dev `src/pages/safe.ts`: `readQueue`, `share`, `txLink`, `takeL
 Same as the wedgie: clear signing (ERC-7730) first, then our own reader.
 
 1. `/api/explain` formats each call with Sourcify's library from the EF registry plus ours,
-   [clawdbotatg/clear-descriptors](https://github.com/clawdbotatg/clear-descriptors) (the files its `show.json`
+   [austintgriffith/clear-descriptors](https://github.com/austintgriffith/clear-descriptors) (the files its `show.json`
    adds, read live, cached an hour: a new descriptor there shows here without a deploy). A call to the Safe itself
    reads as `0x5afe…5afe` (ThisSafe: owners, threshold, modules). USDC is a trusted ERC-20 (sends, approvals).
 2. No descriptor, or one the library can't read (ERC-8362: Universal Router, MultiSend): `lib/safe/describe.ts`.

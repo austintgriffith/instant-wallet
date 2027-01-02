@@ -133,7 +133,7 @@ fi
 
 # 4c. the transaction words (clear signing): your own copies of the EF registry and ours, updated each run when online
 say "Getting the transaction words (clear signing)"
-for r in ethereum/clear-signing-erc7730-registry clawdbotatg/clear-descriptors; do
+for r in ethereum/clear-signing-erc7730-registry austintgriffith/clear-descriptors; do
   d="$DIR/${r#*/}"
   if [ -d "$d" ]; then
     (git -C "$d" fetch -q --depth 1 origin HEAD && git -C "$d" reset -q --soft FETCH_HEAD) || echo "Couldn't update ${r#*/} (offline?); using the copy you have."
