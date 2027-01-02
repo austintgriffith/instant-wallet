@@ -8,7 +8,7 @@ import { nativeUsd, tokensUsd } from "@/lib/price";
 import { LIGHT_CHAINS, PROVER, WRAPPED, lightRun, lightWarm } from "./light";
 
 /**
- * What a Safe tx moves in and out, from iw-sim (clawdbotatg/iw-sim; the wedgie uses it too), through
+ * What a Safe tx moves in and out, from iw-sim (austintgriffith/iw-sim; the wedgie uses it too), through
  * clear-signing-safe-kit: asked from the browser, its signed answer checked against the key pinned per simulator.
  * Settings → Simulator points it at your own. A copy on your own computer asks the one run-local.sh started first.
  */

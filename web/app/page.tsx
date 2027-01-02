@@ -22,7 +22,7 @@ export default function Page() {
           <li><a href="https://apps.apple.com/app/id6820719211">Instant Wallet for iPhone on the App Store</a></li>
           <li><a href="https://chromewebstore.google.com/detail/instant-wallet/pbdhealfpnimcjjipgfhdplmecogkhdg">Instant Wallet for Chrome on the Chrome Web Store</a></li>
           <li><a href="https://wedgie.dev">wedgie: the open-source DIY Ethereum hardware wallet</a></li>
-          <li><a href="https://github.com/clawdbotatg/instant-wallet">Source on GitHub</a></li>
+          <li><a href="https://github.com/austintgriffith/instant-wallet">Source on GitHub</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
         </ul>
@@ -49,7 +49,7 @@ const jsonLd = {
       description: WORDS,
       image: "https://instantwallet.io/og4.png",
       author: { "@id": AUSTIN["@id"] },
-      sameAs: ["https://github.com/clawdbotatg/instant-wallet"],
+      sameAs: ["https://github.com/austintgriffith/instant-wallet"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
     {

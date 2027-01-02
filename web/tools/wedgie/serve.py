@@ -1,4 +1,4 @@
-# micropython tools/wedgie/serve.py <wedgie-safe dir> <wedgie-dev/firmware dir>: clawdbotatg/wedgie-safe's safe.py on MicroPython, hardware
+# micropython tools/wedgie/serve.py <wedgie-safe dir> <wedgie-dev/firmware dir>: austintgriffith/wedgie-safe's safe.py on MicroPython, hardware
 # stubbed, speaking its USB protocol on stdin/stdout. A is pressed on every page; the chip's signature is a dummy.
 # The pages it showed go to stderr. Used by tools/wedgie-app-check.mts.
 import sys, json

@@ -1,4 +1,4 @@
-// Our own Safe Apps (github.com/clawdbotatg/instant-wallet-apps) in our frame, through both UIs, on a fork:
+// Our own Safe Apps (github.com/austintgriffith/instant-wallet-apps) in our frame, through both UIs, on a fork:
 //   morpho (Base fork):     pick a vault, deposit 5 USDC (approve + deposit, one card), check the shares on chain
 //   ens (Ethereum fork):    type a name, reserve, wait ENS's minute, register (USDC); the name points at the Safe
 //   ens-primary (Ethereum): an old name (brantly.eth, its owner impersonated) points at the Safe;

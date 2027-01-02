@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Sheet, Who } from "../bits";
 
-// The Android app's home screen widgets (github.com/clawdbotatg/instant-wallet-android) need to know which
+// The Android app's home screen widgets (github.com/austintgriffith/instant-wallet-android) need to know which
 // wallet is this phone's. On Android the wallet runs in the phone's browser, where the app can't look (the
 // iPhone app asks the page directly, SafeApp.tsx). So the app opens this page with
 //   ?widget=<a number it made>&has=<the wallet its widget shows, or none>

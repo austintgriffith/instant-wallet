@@ -25,8 +25,8 @@ Names only. Values live in Vercel and in `web/.env.local` (gitignored).
 | `RELAY_KV_URL`, `RELAY_KV_TOKEN` | Upstash: relay limits, alerts, drops, the shared tx queue. Where it is and how to read it: `../docs/STORE.md` |
 | `NEXT_PUBLIC_CHAINS` | optional. All 14 by default; `8453,1` for a few; `31337` for a local anvil |
 | `KV_FILE` | optional: without Upstash, keep the store in this JSON file (run-local.sh) |
-| `INDEXER_URL` | optional: your own indexer (github.com/clawdbotatg/iw-indexer); coins and prices on the networks it reads come from it, not Alchemy (run-local.sh starts it when you give a node) |
-| `SIM_URL` | optional: your own simulator (github.com/clawdbotatg/iw-sim); the page asks it first, through /api/local/sim, and sim.instantwallet.io only when it has no answer (run-local.sh starts it) |
+| `INDEXER_URL` | optional: your own indexer (github.com/austintgriffith/iw-indexer); coins and prices on the networks it reads come from it, not Alchemy (run-local.sh starts it when you give a node) |
+| `SIM_URL` | optional: your own simulator (github.com/austintgriffith/iw-sim); the page asks it first, through /api/local/sim, and sim.instantwallet.io only when it has no answer (run-local.sh starts it) |
 | `WEDGIE_CLEAR_DIR` | optional: a copy of wedgie.dev/clear (wedgie-dev public/clear); a local copy serves the wedgie's words from it at /clear/ (run-local.sh) |
 | `CLEAR_REGISTRY_DIR`, `CLEAR_OURS_DIR` | optional, both: git clones of the EF clear-signing registry and clear-descriptors; tx words come from them, not GitHub (run-local.sh) |
 | `RPC_URL_<chainId>` | optional: your own node for that network (`RPC_URL_1=http://127.0.0.1:8545`); first choice over everything below |
@@ -36,7 +36,7 @@ Names only. Values live in Vercel and in `web/.env.local` (gitignored).
 | `SAFE_API_KEY` | Safe's Queue Service and Transaction Service (shared transactions) |
 | `LIFI_API_KEY` | Swap quotes |
 | `ZERION_API_KEY` | positions |
-| `POSITIONS_URL` | optional: your own positions service (github.com/clawdbotatg/iw-positions); Aave, Spark, Compound, Morpho and Uniswap v3 positions on the networks it reads come from your node, not Zerion (run-local.sh starts it) |
+| `POSITIONS_URL` | optional: your own positions service (github.com/austintgriffith/iw-positions); Aave, Spark, Compound, Morpho and Uniswap v3 positions on the networks it reads come from your node, not Zerion (run-local.sh starts it) |
 | `NEXT_PUBLIC_WC_PROJECT_ID` | WalletConnect |
 | `NEXT_PUBLIC_APPS_URL` | optional: where the Apps come from (default instant-wallet-apps.vercel.app). run-local.sh sets it to your own copy, `https://local.instantwallet.io:4174`, at build time |
 | `CDP_API_KEY_ID`, `CDP_API_KEY_SECRET` | Buy with Coinbase |

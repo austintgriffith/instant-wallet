@@ -45,7 +45,7 @@ and instantwallet.io moves onto them (in place of Alchemy and Zerion) once they'
 | iw-sim (exists) | pointed at your node |
 | instant-wallet-apps (exists) | run beside the wallet: run-local.sh clones, builds and serves it (its `tools/serve.mjs`) |
 
-## New repo 1: the indexer (`clawdbotatg/iw-indexer`): 0.1 built 11-14
+## New repo 1: the indexer (`austintgriffith/iw-indexer`): 0.1 built 11-14
 
 Built: /portfolio (well-known + seen tokens, live balances, Uniswap v3 prices), /transfers, /status; the wallet
 uses it per network (`INDEXER_URL`), run-local.sh starts it when you give a node. Same 54 coins and balances as
@@ -75,7 +75,7 @@ way the app tells the relay today), per chain.
 Size: a wallet's history is small (thousands of logs), so backfill is minutes, not days. `eth_getLogs` over big
 ranges needs a node that allows it (reth, erigon, geth with a raised limit); the indexer pages by block range.
 
-## New repo 2: positions (`clawdbotatg/iw-positions`): 0.1 built 12-12
+## New repo 2: positions (`austintgriffith/iw-positions`): 0.1 built 12-12
 
 Built: Aave V3 (Core, Lido, EtherFi) and Spark, Compound V3, Morpho vaults and Morpho Blue markets, Uniswap V3 pool
 positions, on Ethereum, Base, Arbitrum and Optimism. `/api/positions` asks it first (`POSITIONS_URL`), Zerion only

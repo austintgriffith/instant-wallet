@@ -73,18 +73,18 @@ Mac, desktop Chrome or Safari. Being tested now. The plan and what doesn't work 
 
 You need a Mac with Homebrew (brew.sh). In the Terminal app:
 
-    cd ~ && git clone https://github.com/clawdbotatg/instant-wallet.git
+    cd ~ && git clone https://github.com/austintgriffith/instant-wallet.git
     cd instant-wallet && ./run-local.sh
 
 The first time it asks for your Mac password twice (to trust its own certificate, and to point
 local.instantwallet.io at this computer), then for your own node and for a free Alchemy key (dashboard.alchemy.com:
 sign in, create an app, copy its API key). With a node the key is not needed: press Enter, and the wallet works on
 that node's network only, asking Alchemy nothing. Paste the node's URL when it asks (one on port 8545 is found by
-itself): the app reads and sends through it, and your own indexer (github.com/clawdbotatg/iw-indexer) reads your
+itself): the app reads and sends through it, and your own indexer (github.com/austintgriffith/iw-indexer) reads your
 coins, their prices and your history from it. An archive node does all of it. A node that can't search its own
 history (a light client, or one that threw old logs away) has that one search done by Alchemy, if you gave a key;
 the script says which. Settings → **Balances and prices** shows the indexer and turns it off. Your own positions
-service (github.com/clawdbotatg/iw-positions) reads your Aave, Spark, Compound, Morpho and Uniswap v3 positions
+service (github.com/austintgriffith/iw-positions) reads your Aave, Spark, Compound, Morpho and Uniswap v3 positions
 from the chain the same way, with no Zerion key. It copies the transaction words (the EF
 clear-signing registry, ours, and what a wedgie shows: about 300 MB) to your computer, and updates them each run. Then it builds and opens
 https://local.instantwallet.io. Leave the Terminal window open; Ctrl+C stops it. Next time: `./run-local.sh` again.
@@ -105,7 +105,7 @@ To keep it running without a Terminal window, and start it every time you log in
 
 ### The apps (Earn, Borrow, Stake ETH, Ladder, Daily, Stop loss, Allowance, ENS, Morpho) on your own computer
 
-`./run-local.sh` gets them too: it clones [instant-wallet-apps](https://github.com/clawdbotatg/instant-wallet-apps)
+`./run-local.sh` gets them too: it clones [instant-wallet-apps](https://github.com/austintgriffith/instant-wallet-apps)
 into `~/.instantwallet-local/instant-wallet-apps`, builds it, and serves it at `https://local.instantwallet.io:4174`.
 The wallet's Apps button opens them from there, not from instant-wallet-apps.vercel.app. They read the chain through
 the wallet, so through your node. Their log: `~/.instantwallet-local/apps.log`. To update them: stop, `./run-local.sh`

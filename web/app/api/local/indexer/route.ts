@@ -5,7 +5,7 @@ import { fromLocalCopy } from "@/lib/local";
 export const dynamic = "force-dynamic";
 
 /**
- * Settings → Balances and prices, on a copy running on your own computer: your own indexer (clawdbotatg/iw-indexer,
+ * Settings → Balances and prices, on a copy running on your own computer: your own indexer (austintgriffith/iw-indexer,
  * started by run-local.sh) or Alchemy. Never on our site (404).
  *
  *   GET  /api/local/indexer → { setUp, on, up, chains: [{ id, name, wallets, scanned }], networks, nodes: { id: url } }

@@ -1,6 +1,6 @@
 # A wedgie on an iPhone (USB-C): what we learned
 
-Proven 2026-10-10 in the Wedgie iPhone app (`clawdbotatg/wedgie-dev`, `ios/WedgieDrive`) with wedgie
+Proven 2026-10-10 in the Wedgie iPhone app (`austintgriffith/wedgie-dev`, `ios/WedgieDrive`) with wedgie
 firmware 0.3.38: plug a wedgie into an iPhone, let the phone in, and wedgie.dev/safe signs Safe
 transactions on it; Rainbow (RainbowKit) executes them. This is the guide for doing the same in the
 Instant Wallet app (`instant-wallet-app`, a WKWebView on instantwallet.io).

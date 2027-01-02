@@ -8,7 +8,7 @@ paste any Safe App's link.
 
 - Host: `web/lib/safeapps.ts` (answers the app; calls and messages go to the same card as WalletConnect, topic
   `app:<n>`). List: `web/lib/apps.ts`. Screens: `web/components/safe/Apps.tsx`.
-- Our own apps: [clawdbotatg/instant-wallet-apps](https://github.com/clawdbotatg/instant-wallet-apps), live at
+- Our own apps: [austintgriffith/instant-wallet-apps](https://github.com/austintgriffith/instant-wallet-apps), live at
   https://instant-wallet-apps.vercel.app (`/ens`, `/morpho`). Deploy: `vercel deploy --prod` from that repo with
   `VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` (the Vercel GitHub app can't see the repo yet, so pushes don't deploy).
 - **ENS moved to v2 on mainnet (block 26,282,117, 10-26).** Names are paid in USDC (~$8/yr), each name gets its own

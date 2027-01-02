@@ -1,6 +1,6 @@
 import { kv } from "@/lib/kv";
 
-/** Your own indexer (INDEXER_URL, clawdbotatg/iw-indexer; the local copy only): which networks it reads, asked once a
+/** Your own indexer (INDEXER_URL, austintgriffith/iw-indexer; the local copy only): which networks it reads, asked once a
  * minute. Empty when it isn't set up, or Settings → Balances and prices turned it off (Alchemy then, as on our site). */
 let ixChains: { at: number; v: Promise<Set<number>> } | null = null;
 export async function indexerChains(): Promise<Set<number>> {

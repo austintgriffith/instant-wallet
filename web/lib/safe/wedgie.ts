@@ -9,7 +9,7 @@ import { isLocal } from "../local";
 if (isLocal()) clearFrom("/clear/");
 
 /**
- * The wedgie over Web Serial (Chrome / Edge on a computer), running the Safe signer app (clawdbotatg/wedgie-safe).
+ * The wedgie over Web Serial (Chrome / Edge on a computer), running the Safe signer app (austintgriffith/wedgie-safe).
  * Protocol (docs/WEDGIE-SAFE.md): one JSON line each way.
  *   {"id":1,"type":"hello"}                               -> {"type":"hello", ..., "safe": {"x","y"} | null}
  *   {"id":2,"type":"safe_sign","tx":{chainId, safe, to, value, data, operation, safeTxGas, baseGas, gasPrice,

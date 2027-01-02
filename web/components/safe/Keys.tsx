@@ -957,7 +957,7 @@ export function Keys({
       {/* the whole wallet on your own computer, if this site is ever gone: README "Run it fully local" */}
       <a
         className="btn wide"
-        href="https://github.com/clawdbotatg/instant-wallet#run-it-fully-local-if-instantwalletio-is-gone"
+        href="https://github.com/austintgriffith/instant-wallet#run-it-fully-local-if-instantwalletio-is-gone"
         target="_blank"
         rel="noopener noreferrer"
       >

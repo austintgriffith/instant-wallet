@@ -149,13 +149,13 @@ if [ -d "$W" ]; then
   (git -C "$W" fetch -q --depth 1 origin HEAD && git -C "$W" reset -q --hard FETCH_HEAD) 2>/dev/null || echo "Couldn't update the wedgie's words (offline?); using the copy you have."
 else
   say "Getting the wedgie's words (about 300 MB, once)"
-  { git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/clawdbotatg/wedgie-dev.git "$W" &&
+  { git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/austintgriffith/wedgie-dev.git "$W" &&
     git -C "$W" sparse-checkout set --no-cone '/public/clear/' '!/public/clear/screens/' &&
     git -C "$W" checkout -q; } || { rm -rf "$W"; echo "Couldn't get them; a wedgie reads them from wedgie.dev instead."; }
 fi
 [ -d "$W/public/clear" ] && CLEAR="$CLEAR WEDGIE_CLEAR_DIR=$W/public/clear"
 
-# 4d. your own indexer (github.com/clawdbotatg/iw-indexer): coins and prices from your node, not Alchemy, on the
+# 4d. your own indexer (github.com/austintgriffith/iw-indexer): coins and prices from your node, not Alchemy, on the
 # networks you have a node for: set in Settings → Balances and prices (kept by the indexer), each RPC_URL_<chainId>
 # in web/.env.local, and an Ethereum node on this computer (127.0.0.1:8545) found by itself. The history search
 # goes to your node too when it can do it (asked below: a wide search, and logs from half the chain ago). A node
@@ -221,14 +221,14 @@ if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exi
     (git -C "$IXDIR" fetch -q --depth 1 origin HEAD && git -C "$IXDIR" reset -q --hard FETCH_HEAD) 2>/dev/null || echo "Couldn't update the indexer (offline?); using the copy you have."
   else
     say "Getting your indexer"
-    git clone -q --depth 1 https://github.com/clawdbotatg/iw-indexer.git "$IXDIR" || echo "Couldn't get the indexer; coins come from Alchemy."
+    git clone -q --depth 1 https://github.com/austintgriffith/iw-indexer.git "$IXDIR" || echo "Couldn't get the indexer; coins come from Alchemy."
   fi
   [ -f "$IXDIR/package.json" ] && (cd "$IXDIR" && npm install -s --omit=dev --no-audit --no-fund) && IX=1
 else
   echo "Your indexer needs Node 22.18 or newer (brew upgrade node); coins come from Alchemy for now."
 fi
 
-# 4e. your own simulator (github.com/clawdbotatg/iw-sim): what a transaction moves, before you sign it. Reads your
+# 4e. your own simulator (github.com/austintgriffith/iw-sim): what a transaction moves, before you sign it. Reads your
 # nodes (RPC_<chainId>, if they have debug_traceCall), Alchemy for the rest. Prices: your indexer first, then Alchemy.
 # With Settings → No external traffic on, only your nodes and your indexer. The wallet asks it first and
 # sim.instantwallet.io only when it has no answer. Its key stays in iw-sim/.sim-key. Needs Node 24+.
@@ -249,14 +249,14 @@ if node -e 'process.exit(Number(process.versions.node.split(".")[0])>=24?0:1)'; 
     (git -C "$SIMDIR" fetch -q --depth 1 origin HEAD && git -C "$SIMDIR" reset -q --hard FETCH_HEAD) 2>/dev/null || echo "Couldn't update the simulator (offline?); using the copy you have."
   else
     say "Getting your simulator"
-    git clone -q --depth 1 https://github.com/clawdbotatg/iw-sim.git "$SIMDIR" || echo "Couldn't get the simulator; sim.instantwallet.io runs your transactions."
+    git clone -q --depth 1 https://github.com/austintgriffith/iw-sim.git "$SIMDIR" || echo "Couldn't get the simulator; sim.instantwallet.io runs your transactions."
   fi
   [ -f "$SIMDIR/server.ts" ] && { [ -n "$SIMENV" ] || [ -n "$AK" ]; } && SIM=1
 else
   echo "Your simulator needs Node 24 or newer (brew upgrade node); sim.instantwallet.io runs your transactions for now."
 fi
 
-# 4g. your own positions service (github.com/clawdbotatg/iw-positions): Aave, Spark, Compound, Morpho and Uniswap v3
+# 4g. your own positions service (github.com/austintgriffith/iw-positions): Aave, Spark, Compound, Morpho and Uniswap v3
 # positions, read from the chain, not Zerion. On Ethereum, Base, Arbitrum and Optimism: from your node where you
 # have one (web/.env.local, or set in Settings: it follows your indexer), from Alchemy on the rest if there is a key.
 # With Settings → No external traffic on, only your nodes. Its log: ~/.instantwallet-local/positions.log. Needs
@@ -273,14 +273,14 @@ if node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exi
     (git -C "$PXDIR" fetch -q --depth 1 origin HEAD && git -C "$PXDIR" reset -q --hard FETCH_HEAD) 2>/dev/null || echo "Couldn't update the positions service (offline?); using the copy you have."
   else
     say "Getting your positions service"
-    git clone -q --depth 1 https://github.com/clawdbotatg/iw-positions.git "$PXDIR" || echo "Couldn't get the positions service; positions come from Zerion if you have its key."
+    git clone -q --depth 1 https://github.com/austintgriffith/iw-positions.git "$PXDIR" || echo "Couldn't get the positions service; positions come from Zerion if you have its key."
   fi
   [ -f "$PXDIR/package.json" ] && (cd "$PXDIR" && npm install -s --omit=dev --no-audit --no-fund) && PX=1
 else
   echo "Your positions service needs Node 22.18 or newer (brew upgrade node); positions come from Zerion if you have its key."
 fi
 
-# 4f. your own copy of the apps (github.com/clawdbotatg/instant-wallet-apps): Earn, Borrow, Stake ETH, ENS, Morpho.
+# 4f. your own copy of the apps (github.com/austintgriffith/instant-wallet-apps): Earn, Borrow, Stake ETH, ENS, Morpho.
 # Built here and served at https://local.instantwallet.io:4174: another address than the wallet's, so an app's page
 # can't reach into the wallet's. They read the chain through the wallet (your node). With Settings → No external
 # traffic on, the browser lets them talk to nobody else (no Morpho API, no LI.FI, no ENS index). Without it built,
@@ -296,7 +296,7 @@ elif [ -d "$APPSDIR" ]; then
   (git -C "$APPSDIR" fetch -q --depth 1 origin HEAD && git -C "$APPSDIR" reset -q --hard FETCH_HEAD) 2>/dev/null || echo "Couldn't update the apps (offline?); using the copy you have."
 else
   say "Getting your copy of the apps"
-  git clone -q --depth 1 https://github.com/clawdbotatg/instant-wallet-apps.git "$APPSDIR" || echo "Couldn't get the apps; they come from instant-wallet-apps.vercel.app."
+  git clone -q --depth 1 https://github.com/austintgriffith/instant-wallet-apps.git "$APPSDIR" || echo "Couldn't get the apps; they come from instant-wallet-apps.vercel.app."
 fi
 if [ "${IW_APPS:-}" != "hosted" ] && [ -f "$APPSDIR/tools/serve.mjs" ]; then
   AT="$(git -C "$APPSDIR" rev-parse HEAD 2>/dev/null)"

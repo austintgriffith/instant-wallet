@@ -9,7 +9,7 @@ type Info = { setUp: boolean; on: boolean; up: boolean; chains: { id: number; na
 
 /**
  * Settings → Balances and prices, only on a copy running on your own computer (lib/local.ts): from your own indexer
- * (clawdbotatg/iw-indexer, reading your node) or from Alchemy, as on our site. app/api/local/indexer.
+ * (austintgriffith/iw-indexer, reading your node) or from Alchemy, as on our site. app/api/local/indexer.
  */
 export function LocalIndexer({ chainId, toast }: { chainId: number; toast: (m: string) => void }) {
   const [show, setShow] = useState(false);

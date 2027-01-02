@@ -14,7 +14,7 @@ and Safe's deployed passkey signer accepts it.** Only threshold 1 was tested (is
 
 ## How it fits together
 
-1. **The key.** The wedgie app `clawdbotatg/wedgie-safe` (on the wedgie.dev shelf) has the Trust M make a
+1. **The key.** The wedgie app `austintgriffith/wedgie-safe` (on the wedgie.dev shelf) has the Trust M make a
    P-256 key in slot KEY2 (A on its screen). It never leaves the chip. Public key saved in `/saves/safe/key`.
 2. **The owner.** Safe's passkey signer, safe-modules passkey v0.2.1:
    `SafeWebAuthnSignerFactory.createSigner(x, y, verifiers)` at `0x1d31F259eE307358a26dFb23EB365939E8641195`,
@@ -117,7 +117,7 @@ the last MultiSend action is a USDC `transfer` to the relayer. The relayer check
 
 ## Code to take
 
-wedgie-dev (github.com/clawdbotatg/wedgie-dev, commit b730fa5):
+wedgie-dev (github.com/austintgriffith/wedgie-dev, commit b730fa5):
 - `src/safe/eth.ts`: keccak, safeTxHash, signer address, the Safe signature. No dependencies.
 - `src/pages/safe.ts`: the page now at wedgie.dev/safe — reads the wedgie's key, shows its signer address,
   deploys it with a browser wallet, loads the Safe and its queue, signs with the wedgie, proposes, executes

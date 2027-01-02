@@ -39,7 +39,7 @@ still sign.
   transaction goes in the queue like any other; the site gets its answer once it executes. Calls into the wallet itself are refused.
   `web/lib/safe/connect.ts`, `web/components/safe/SafeConnect.tsx`.
 - **Apps** (10-28): the home screen's Apps button. Swap, our own Safe Apps (ENS, Morpho) and other Safe Apps in a frame, all signing on the same card as WalletConnect. `docs/APP-STORE.md`.
-- **Browser extension** (10-27): [clawdbotatg/instant-wallet-extension](https://github.com/clawdbotatg/instant-wallet-extension). Any site on a computer sees "Instant Wallet" in its wallet list (or, switched on,
+- **Browser extension** (10-27): [austintgriffith/instant-wallet-extension](https://github.com/austintgriffith/instant-wallet-extension). Any site on a computer sees "Instant Wallet" in its wallet list (or, switched on,
   as MetaMask); its requests land in the open Instant Wallet tab on the same card as WalletConnect's. No keys in it.
   Page side: `web/lib/extension.ts`.
 

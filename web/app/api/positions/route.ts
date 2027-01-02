@@ -28,7 +28,7 @@ const ZERION: Record<number, string> = {
 const CACHE_MS = 60_000;
 const cache = new Capped<string, { at: number; v: Position[] }>(2_000);
 
-// ---- your own positions service (POSITIONS_URL, github.com/clawdbotatg/iw-positions; a copy on your own computer):
+// ---- your own positions service (POSITIONS_URL, github.com/austintgriffith/iw-positions; a copy on your own computer):
 // Aave, Spark, Compound, Morpho and Uniswap v3 positions read from your node. Which networks it reads is asked once
 // a minute.
 let ownChains: { at: number; v: Promise<number[]> } | null = null;

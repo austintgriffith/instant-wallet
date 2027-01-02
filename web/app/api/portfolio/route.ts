@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
  * Alchemy token balances + metadata + Prices API; DexScreener fills the long tail Alchemy has no logo
  * or price for (most small Base tokens). Local: ETH + LOCAL_TOKENS / NEXT_PUBLIC_LOCAL_TOKENS (also on a
  * fork of a real chain when LOCAL_TOKENS_ONLY is set, since Alchemy only sees the real chain). INDEXER_URL: your own
- * indexer (clawdbotatg/iw-indexer) for the networks it reads, from your node.
+ * indexer (austintgriffith/iw-indexer) for the networks it reads, from your node.
  */
 export async function GET(req: NextRequest) {
   // &only=1,8453: just these networks (the page's 5 s round asks the ones the wallet holds coins on, and all of them
@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
   // scan=1: the page just did something that can bring a new token (its own tx landed, a pull, back to the tab):
   // a big wallet's full scan runs now, not at its next 5 minutes (EXPECTATIONS #6)
   const scan = req.nextUrl.searchParams.get("scan") === "1";
-  // the networks your own indexer (INDEXER_URL, clawdbotatg/iw-indexer) reads come from it; if it fails, Alchemy as before
+  // the networks your own indexer (INDEXER_URL, austintgriffith/iw-indexer) reads come from it; if it fails, Alchemy as before
   const ix = await indexerChains();
   // Settings → No external traffic: only the networks you have a node for
   const shut = noExternal();

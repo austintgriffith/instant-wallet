@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ nfts });
 }
 
-/** A wallet's NFTs on one network from your own indexer (clawdbotatg/iw-indexer, the local copy only): until it has
+/** A wallet's NFTs on one network from your own indexer (austintgriffith/iw-indexer, the local copy only): until it has
  * read the wallet's whole history, how far along it is. It drops airdrops and NFTs with no image; the same bait words. */
 async function indexerNfts(chainId: number, wallet: Address): Promise<{ nfts: Nft[] | null; progress: number }> {
   const j = await fetch(`${process.env.INDEXER_URL}/nfts?address=${wallet}&chain=${chainId}`, { signal: AbortSignal.timeout(6_000), cache: "no-store" }).then(r => r.json());
